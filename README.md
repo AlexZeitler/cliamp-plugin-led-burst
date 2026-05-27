@@ -2,7 +2,7 @@
 
 ![led-burst visualizer in cliamp](assets/preview.png)
 
-A stereo LED matrix visualizer for [cliamp](https://cliamp.stream) - bars burst outward from a centered divider in classic green → yellow → red tiers, with peak-hold dots that hang briefly before decaying. Sibling of [block-burst](https://github.com/AlexZeitler/cliamp-plugin-block-burst).
+A stereo LED matrix visualizer for [cliamp](https://cliamp.stream) - bars burst outward from a centered divider in classic green / yellow / red tiers, with peak-hold dots that hang briefly before decaying. Sibling of [block-burst](https://github.com/AlexZeitler/cliamp-plugin-block-burst), [vu-meter](https://github.com/AlexZeitler/cliamp-plugin-vu-meter), and [reverb](https://github.com/AlexZeitler/cliamp-plugin-reverb).
 
 ## Install
 
@@ -39,7 +39,7 @@ The plugin is a single Lua file. Edit `~/.config/cliamp/plugins/led-burst.lua` a
 
 ## How it works
 
-cliamp gives Lua visualizer plugins a `bands` table of 10 mono spectrum values (0.0–1.0) per frame, plus the current frame counter and the panel dimensions. `led-burst` spreads those 10 bands evenly across the available rows and, for each row, renders an LED bar growing outward from the center divider on both sides. The horizontal position of each cell within its half determines its color tier, and a per-row peak tracker draws a single marker at the highest point reached, decaying slowly back down.
+cliamp gives Lua visualizer plugins a `bands` table of 10 mono spectrum values (0.0 to 1.0) per frame, plus the current frame counter and the panel dimensions. `led-burst` spreads those 10 bands evenly across the available rows and, for each row, renders an LED bar growing outward from the center divider on both sides. The horizontal position of each cell within its half determines its color tier, and a per-row peak tracker draws a single marker at the highest point reached, decaying slowly back down.
 
 The visualization is symmetric (left and right halves mirror) because Lua plugins don't have access to separate L/R channels - the mirroring is decorative, not stereo.
 
@@ -47,6 +47,12 @@ The visualization is symmetric (left and right halves mirror) because Lua plugin
 
 - cliamp with Lua plugin support
 - A terminal with 256-color ANSI support (effectively every modern terminal)
+
+## Related plugins
+
+- [AlexZeitler/cliamp-plugin-block-burst](https://github.com/AlexZeitler/cliamp-plugin-block-burst) - Nested LED pyramid where each tier responds to a different frequency range.
+- [AlexZeitler/cliamp-plugin-vu-meter](https://github.com/AlexZeitler/cliamp-plugin-vu-meter) - Ten analog-needle VU meters, one per spectrum band, drawn with sub-pixel braille.
+- [AlexZeitler/cliamp-plugin-reverb](https://github.com/AlexZeitler/cliamp-plugin-reverb) - Horizontal LED matrix inspired by vintage HiFi reverberation graphic displays, with quad-symmetric bars pulsing outward.
 
 ## License
 
