@@ -8,18 +8,22 @@ local p = plugin.register({
 
 local ESC = string.char(27)
 local RESET = ESC .. "[0m"
-local function fg(n) return ESC .. "[38;5;" .. n .. "m" end
+-- Use ANSI 16-color SGR codes (30-37 / 90-97) so the terminal theme
+-- (Omarchy, etc.) drives the actual RGB values. 256-color slots would
+-- be hardcoded and ignore the theme.
+local function sgr(n) return ESC .. "[" .. n .. "m" end
 
-local DIM     = fg(236)
-local DIVIDER = fg(196) .. "│" .. RESET
+local DIM     = sgr(90)  -- bright black: grey in most themes
+local DIVIDER = sgr(91) .. "│" .. RESET
 
 -- Distance to center, normalized 0..1 -> LED tier.
+-- Orange has no ANSI-16 slot; the gradient drops it and rebalances the
+-- thresholds across green (bright + normal), yellow, red.
 local function tierColor(d)
-    if d < 0.30 then return fg(46)   -- bright green
-    elseif d < 0.55 then return fg(34)   -- green
-    elseif d < 0.75 then return fg(220)  -- yellow
-    elseif d < 0.90 then return fg(208)  -- orange
-    else                  return fg(196)  -- red
+    if d < 0.30 then return sgr(92)  -- bright green
+    elseif d < 0.60 then return sgr(32)  -- green
+    elseif d < 0.85 then return sgr(93)  -- bright yellow (warmest before red)
+    else                  return sgr(91)  -- bright red
     end
 end
 
