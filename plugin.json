@@ -1,0 +1,8 @@
+{
+  "abi": 1,
+  "id": "led-burst",
+  "name": "led-burst",
+  "version": "2.0.0",
+  "description": "Stereo LED matrix that bursts outward from a center divider, with green / yellow / red tiers and peak hold.",
+  "visualizer": true
+}
